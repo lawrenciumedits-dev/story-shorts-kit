@@ -7,4 +7,4 @@ export const moments = async () => {
   return SHOTS.map((s) => ({ id: s.id, opt: "A", at: +s.still.toFixed(2) }));
 };
 export const props = () => ({ q: 1.5 });
-export const filmProps = { q: 1.5 };
+export const filmProps = { q: 1 };

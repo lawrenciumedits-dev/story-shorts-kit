@@ -2,6 +2,11 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
+import { BokehPass } from "three/examples/jsm/postprocessing/BokehPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { SHOTS } from "./story";
 import { FPS, TIMES, shotTime } from "./timing";
 import { PLACES } from "./places";
@@ -13,7 +18,8 @@ import { Shot, Tag } from "./types";
 import { chunks, ems } from "./text";
 const W = 1080, H = 1920;
 export type FilmProps = { frames?: number[]; rw?: number; q?: number; captions?: boolean; label?: boolean; sound?: string; n?: number; opts?: string[] };
-type Stage = { gl: THREE.WebGLRenderer; cam: THREE.PerspectiveCamera; places: Map<string, { p: Place; people: Map<string, Person>; props: Map<string, THREE.Object3D> }> };
+type Look2 = { comp: EffectComposer; r: RenderPass; ao: GTAOPass; blur: BokehPass };
+type Stage = { look?: Look2; env?: THREE.Texture; gl: THREE.WebGLRenderer; cam: THREE.PerspectiveCamera; places: Map<string, { p: Place; people: Map<string, Person>; props: Map<string, THREE.Object3D> }> };
 const missing = TIMES.filter((s) => !SHOTS.some((x) => x.id === s.id)).map((s) => s.id);
 const shotAt = (g: number) => { const s = TIMES.find((x) => g >= x.from && g < x.to) ?? TIMES[TIMES.length - 1], shot = SHOTS.find((x) => x.id === s.id); if (!shot) throw new Error(`story.ts has no shot for: ${missing.join(", ")}`); return { shot, f: g - s.from }; };
 const aim = (cam: THREE.PerspectiveCamera, s: Shot, t: number) => { const c = s.cam(t); cam.fov = c.fov; cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ((c.roll * Math.PI) / 180); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); return c; };
@@ -39,7 +45,13 @@ export const Film: React.FC<FilmProps> = ({ frames, rw = 1080, q = 1.5, captions
     p.tick?.(g / FPS);
     // the sun's shadow box stands still for the whole shot, so shadows do not crawl
     const T = (shotTime(shot.id).to - shotTime(shot.id).from) / FPS, m1 = shot.cam(T * 0.75), d = new THREE.Vector3(...(p.sun.userData.dir as [number, number, number])).normalize(), dist = Math.hypot(m1.pos[0] - m1.look[0], m1.pos[1] - m1.look[1], m1.pos[2] - m1.look[2]), half = Math.max(9, Math.min(26, dist * 1.5)), sc = p.sun.shadow.camera; p.sun.target.position.set(m1.look[0], 0, m1.look[2]); p.sun.position.copy(p.sun.target.position).addScaledVector(d, 60); sc.left = sc.bottom = -half; sc.right = sc.top = half; sc.near = 5; sc.far = 130; sc.updateProjectionMatrix();
-    st.gl.render(p.scene, st.cam);
+    if (!st.look) {
+      const w = rw * q, h = (rw * q * 16) / 9, comp = new EffectComposer(st.gl, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 })); comp.setPixelRatio(1); comp.setSize(w, h);
+      const r = new RenderPass(p.scene, st.cam), ao = new GTAOPass(p.scene, st.cam, w, h); ao.updateGtaoMaterial({ radius: 0.45, distanceExponent: 1.4, thickness: 1.2, scale: 1.35, samples: 24 }); ao.blendIntensity = 1;
+      const blur = new BokehPass(p.scene, st.cam, { focus: 3, aperture: 0.0009, maxblur: 0.0045 }); for (const x of [r, ao, blur, new OutputPass()]) comp.addPass(x); st.look = { comp, r, ao, blur }; st.gl.toneMapping = THREE.ACESFilmicToneMapping; st.gl.toneMappingExposure = 0.98;
+      const sky = new THREE.Scene(); sky.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 12), new THREE.MeshBasicMaterial({ color: "#a9cdf0", side: THREE.BackSide })), new THREE.Mesh(new THREE.CircleGeometry(48, 24).rotateX(-Math.PI / 2).translate(0, -3, 0), new THREE.MeshBasicMaterial({ color: "#8c7d66" }))); const sunny = new THREE.Mesh(new THREE.SphereGeometry(7, 12, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(9, 7.6, 5.6) })); sunny.position.set(24, 26, 20); sky.add(sunny); st.env = new THREE.PMREMGenerator(st.gl).fromScene(sky, 0.03).texture;
+    }
+    p.scene.environment = st.env!; p.scene.environmentIntensity = p.env; const LK = st.look; LK.r.scene = LK.ao.scene = LK.blur.scene = p.scene; (LK.blur.uniforms as Record<string, { value: number }>).focus.value = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]); LK.comp.render(); if (st.gl.getContext().isContextLost()) throw new Error("the graphics card ran out of memory (picture lost)");
     setTags(shot.tags.map((x) => { if (typeof x.at !== "string") return project(st.cam, new THREE.Vector3(...x.at), 0.2); const s = seen.find((v) => v.id === x.at), a = now3.actors.find((v) => v.id === x.at); if (!s || !a) return null; const hat = a.hat ?? CAST[a.kind].hat, tall = hat && hat !== "none" ? (hat === "tophat" ? 0.5 : 0.42) : 0.12, calm = project(st.cam, new THREE.Vector3(s.w.x, s.w.y, s.w.z), 0.33 + tall); return calm; }));
     // the checks: printed once per shot and kind of fault, read by the frames, film and check steps
     const tell = (what: string) => { const k = shot.id + what + (frames && rw < 300 ? g : ""); if (!told.current.has(k)) { told.current.add(k); console.log("CHK|" + JSON.stringify({ id: shot.id, at: +t.toFixed(2), fault: what })); } };
@@ -50,7 +62,7 @@ export const Film: React.FC<FilmProps> = ({ frames, rw = 1080, q = 1.5, captions
     requestAnimationFrame(() => requestAnimationFrame(() => continueRender(hold)));
   }, [g, shot, f, t, rw, q, font, wait]);
   const age = cap ? f - cap.from : 9, size = cap ? Math.min(104, 900 / ems(cap.text)) : 0;
-  return <AbsoluteFill style={{ background: "#000" }}><canvas ref={ref} style={{ width: "100%", height: "100%", filter: "saturate(1.18) contrast(1.07)" }} />
+  return <AbsoluteFill style={{ background: "#000" }}><canvas ref={ref} style={{ width: "100%", height: "100%", filter: "saturate(1.12) contrast(1.05)" }} />
     {font && captions && shot.tags.map((x, i) => <TagView key={i} tag={x} at={tags[i] ?? null} t={t} />)}
     {font && captions && cap && <div style={{ position: "absolute", top: 1342, width: "100%", textAlign: "center", whiteSpace: "nowrap", fontFamily: "Pop", fontSize: size, lineHeight: "116px", letterSpacing: -1, color: "#fff", WebkitTextStroke: "20px #17101c", paintOrder: "stroke fill", transform: `scale(${age <= 0 ? 0.92 : age === 1 ? 0.98 : 1})`, filter: "drop-shadow(0 6px 10px rgba(10,6,20,.5))" }}>{cap.text}</div>}
     {label && <div style={{ position: "absolute", left: 0, bottom: 0, background: "#000c", color: "#fff", font: "700 52px Arial", padding: "6px 16px" }}>{shot.id} {t.toFixed(2)}s</div>}

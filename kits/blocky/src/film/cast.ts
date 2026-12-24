@@ -1,12 +1,14 @@
 // THE CAST. One line per character: change colours, hair, hat and clothes here. Keep a character the same in every video.
+// outfit: plaid hoodie tee stripes print suit sash apron overalls dress. style: messy long bun short curly none. legs: jeans trousers skirt.
 import { Look } from "./people";
 export const CAST: Record<string, Look> = {
-  kid: { skin: "#f2bd92", top: "#2fb5a6", pants: "#3d4a78", shoes: "#f3efe4", hair: "#5a3420", style: "spiky", wear: "hoodie", second: "#f3efe4", size: 0.86 },
-  mayor: { skin: "#eab08a", top: "#4a3f78", pants: "#373052", hair: "#d9d4cc", style: "none", wear: "sash", second: "#e2483d", hat: "tophat", face: "tache", size: 1.05 },
-  baker: { skin: "#c98a5e", top: "#f0ece2", pants: "#5a6072", hair: "#2f211a", style: "none", wear: "apron", second: "#ffffff", hat: "chef", face: "tache" },
-  nora: { skin: "#8a5a3c", top: "#f2a63a", pants: "#4d5688", hair: "#2a1a16", style: "bun", wear: "plain" },
-  tom: { skin: "#f0c19c", top: "#e2683d", pants: "#4a5a48", hair: "#c9772f", style: "short", wear: "stripes", second: "#fff2dc" },
-  mia: { skin: "#f5cba8", top: "#d9527e", pants: "#5b4a8c", shoes: "#ffffff", hair: "#e6b94d", style: "long", wear: "dress" },
-  gus: { skin: "#d99e74", top: "#5b8f4a", pants: "#4a5f96", hair: "#8d8791", style: "short", wear: "overalls", second: "#4a5f96", face: "glasses" },
-  lee: { skin: "#eebd8e", top: "#e9e4d8", pants: "#2f3448", hair: "#1f1c24", style: "curly", wear: "suit", second: "#3f7fd0" },
+  kid: { skin: "#f0bf98", top: "#8a2424", second: "#1b1b22", pants: "#3a5680", shoes: "#b3352c", hair: "#6b3a1e", style: "messy", outfit: "plaid", size: 0.88 },
+  mayor: { skin: "#eab590", top: "#2f2b4a", second: "#b3262c", pants: "#242138", hair: "#d8d3c8", style: "short", outfit: "sash", hat: "tophat", face: "tache", size: 1.05 },
+  baker: { skin: "#c98a5e", top: "#8fa9bd", second: "#f6f2e8", pants: "#4a4f5c", hair: "#2b1d17", style: "short", outfit: "apron", legs: "trousers", hat: "chef", face: "tache" },
+  nora: { skin: "#8a5a3c", top: "#efe9dc", pants: "#26324a", hair: "#3a2219", style: "bun", outfit: "print" },
+  tom: { skin: "#f0c19c", top: "#20242e", second: "#b3352c", pants: "#5a6a7c", shoes: "#2c2f38", hair: "#c9772f", style: "short", outfit: "stripes" },
+  mia: { skin: "#f6cfb0", top: "#e8b23a", pants: "#2f4468", shoes: "#ffffff", hair: "#a83220", style: "long", outfit: "hoodie" },
+  gus: { skin: "#d99e74", top: "#b5622c", second: "#3f5f8c", pants: "#3f5f8c", shoes: "#5a3a22", hair: "#9a948c", style: "short", outfit: "overalls", face: "beard" },
+  lee: { skin: "#eebd8e", top: "#4a5a4c", second: "#d9a53c", pants: "#39443b", hair: "#1f1a1c", style: "curly", outfit: "suit", face: "glasses" },
+  ada: { skin: "#a86f48", top: "#c94f6d", second: "#f6ead8", pants: "#c94f6d", shoes: "#3a2430", hair: "#2a1714", style: "curly", outfit: "dress" },
 };

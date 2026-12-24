@@ -25,6 +25,7 @@ STEP 2. FIND THE PACKAGE
 Look for a folder named story-shorts-kit that contains AGENTS.md. Look in the folder that is open now, then Downloads, Desktop and Documents.
 - Only a file story-shorts-kit.zip? Ask me, then unzip it to C:\story-shorts-kit (a short path with no spaces, not inside OneDrive).
 - Found the folder somewhere else? Ask me, then copy it to C:\story-shorts-kit. If Windows refuses that place, use a folder in my user folder.
+- I gave you a GitHub link to story-shorts-kit? It is private: tell me to open it in my browser, signed in with my own GitHub account, then press the green Code button and "Download ZIP". The unzipped folder is then called story-shorts-kit-main: name it story-shorts-kit.
 - Nothing found? Stop and tell me: "Ask your brother for story-shorts-kit.zip and save it in Downloads." Do not look for it on the internet, and do not build your own version.
 
 STEP 3. OPEN IT
@@ -39,7 +40,12 @@ Needed: Node.js (runs the tools), Python (sound and timing), FFmpeg (makes the v
 - It lists what is OK and what is MISSING, with the exact command for each. Do them one by one, with my yes. After an install, a new terminal is often needed before Windows finds the program.
 - Then run: node tools/setup.mjs
   Warn me first: this downloads a lot (plan for 1 to 2 GB in total), so I should be on Wi-Fi and plugged in.
-- Finish when everything says OK. If something fails twice, show me the last line of the error in plain words so I can ask my brother.
+- Then draw one test picture, so we know this laptop can do it. Run these one by one:
+  node tools/new-video.mjs 00-test blocky
+  node tools/run.mjs 00-test guess
+  node tools/run.mjs 00-test still S04
+  Show me projects/00-test/tmp/still/sheet.jpg and tell me how long the last command took. A kid in a red checked shirt with a shocked face = it works.
+- Finish when everything says OK and I have seen the picture. If something fails twice, show me the last line of the error in plain words so I can ask my brother.
 
 STEP 5. OPEN THE STUDIO
 Run: node studio/server.mjs --open   (in its own terminal, leave it running)

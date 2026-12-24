@@ -120,12 +120,19 @@ const stills = async (root, list, outDir, props, scale) => {
   fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(outDir, { recursive: true });
   const inputProps = { frames, rw: 1080, q: 1, captions: true, ...props(list) };
   await withFilm(root, async ({ renderer, serveUrl, opts, open, close, log }) => {
-    const browser = await open();
-    try {
-      const common = { serveUrl, inputProps, puppeteerInstance: browser, onBrowserLog: log, ...opts };
-      const composition = await renderer.selectComposition({ id: "Film", ...common });
-      await renderer.renderFrames({ composition, outputDir: outDir, imageFormat: "jpeg", jpegQuality: 92, scale, concurrency: 1, onStart: () => {}, onFrameUpdate: () => {}, ...common });
-    } finally { await close(browser); }
+    for (let attempt = 1; ; attempt++) {
+      const browser = await open();
+      try {
+        const common = { serveUrl, inputProps, puppeteerInstance: browser, onBrowserLog: log, ...opts };
+        const composition = await renderer.selectComposition({ id: "Film", ...common });
+        await renderer.renderFrames({ composition, outputDir: outDir, imageFormat: "jpeg", jpegQuality: 92, scale, concurrency: 1, onStart: () => {}, onFrameUpdate: () => {}, ...common });
+        break;
+      } catch (e) {
+        if (attempt >= 2 || !/ran out of memory|picture lost|Target closed|crash/i.test(String(e?.message))) throw e; // a mistake in the story is told at once
+        console.log("The browser stopped, trying once more...");
+        fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(outDir, { recursive: true });
+      } finally { await close(browser); }
+    }
   });
   const got = fs.readdirSync(outDir).filter((f) => f.endsWith(".jpeg")).sort((a, b) => +a.match(/(\d+)\.jpeg$/)[1] - +b.match(/(\d+)\.jpeg$/)[1]);
   if (got.length !== list.length) die(`Expected ${list.length} pictures, got ${got.length}`);
