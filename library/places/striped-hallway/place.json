@@ -1,0 +1,38 @@
+{
+ "id": "striped-hallway",
+ "kit": "cartoon",
+ "group": "homes",
+ "what": "Long cosy hallway with striped paper, sheep pictures and a toilet door",
+ "entry": "film/sets/hall.ts",
+ "symbol": "hallSet",
+ "makers": {
+  "stripedHallway": "hallSet"
+ },
+ "world": {
+  "stripedHallway": "stripedHallway?: { scroll: number; door?: number }"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.743,
+    0.863,
+    3.599
+   ],
+   "look": [
+    0.208,
+    0.67,
+    -0.062
+   ],
+   "roll": 1.144,
+   "fov": 55
+  },
+  "world": {
+   "stripedHallway": {
+    "scroll": 0.76,
+    "door": 0
+   }
+  }
+ }
+}

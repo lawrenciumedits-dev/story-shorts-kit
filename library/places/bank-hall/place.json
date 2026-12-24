@@ -1,0 +1,39 @@
+{
+ "id": "bank-hall",
+ "kit": "cinematic",
+ "group": "shops",
+ "what": "Grand old bank hall with a teller counter, vault door, clock and cameras",
+ "entry": "film/sets/bank.ts",
+ "symbol": "bankSet",
+ "makers": {
+  "bankHall": "bankSet"
+ },
+ "world": {
+  "bank": "bank?: 1 | 2",
+  "cash": "cash?: boolean",
+  "sky": "sky?: V3",
+  "skyFill": "skyFill?: number",
+  "exposure": "exposure?: number",
+  "night": "night?: number",
+  "dim": "dim?: number"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.4,
+    1.289,
+    3.558
+   ],
+   "look": [
+    0.34,
+    1.6,
+    0
+   ],
+   "roll": 0,
+   "fov": 55
+  },
+  "world": {}
+ }
+}

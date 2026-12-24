@@ -1,0 +1,5 @@
+[
+ { "id": "S01", "text": "This is a very small house.", "who": [] },
+ { "id": "S02", "text": "Sam and Ana live here.", "who": [] },
+ { "id": "S03", "text": "Ana says, \"I have an idea.\"", "who": ["woman"] }
+]

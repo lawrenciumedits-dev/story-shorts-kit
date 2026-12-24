@@ -1,0 +1,39 @@
+{
+ "id": "cage-shed",
+ "kit": "cartoon",
+ "group": "inside",
+ "what": "Warm wooden shed with straw and rows of small cages",
+ "entry": "film/sets/shed.ts",
+ "symbol": "shedSet",
+ "makers": {
+  "cageShed": "shedSet"
+ },
+ "world": {
+  "cageShed": "cageShed?: CageShedShedState"
+ },
+ "types": [
+  "type CageShedShedState = { door?: number };"
+ ],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.381,
+    1.523,
+    2.73
+   ],
+   "look": [
+    0.05,
+    1.35,
+    -2.2
+   ],
+   "roll": 2,
+   "fov": 55
+  },
+  "world": {
+   "cageShed": {
+    "door": 1
+   }
+  }
+ }
+}

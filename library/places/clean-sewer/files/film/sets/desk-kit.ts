@@ -1,0 +1,35 @@
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { setRamp, HARD, sunRig, mesh, softSprite } from "../../../../../toon/kit";
+import { NOINK, Look } from "../night";
+import { Set3 } from "./common";
+import { noink } from "./camp-kit";
+export const c01 = (v: number) => Math.max(0, Math.min(1, v));
+const LOOK: Look = {
+  cInf: 5, ink: { color: "#0b0712", widthNear: 3.8, widthFar: 2.4, depthLo: 0.006, depthHi: 0.012, distNear: 5, distFar: 30 }, bloom: [0.15, 0.98],
+  grade: { contrast: 1.07, sat: 1.12, vig: 0.5, shadow: [-0.01, -0.005, 0.02], light: [0.01, 0.005, -0.01], vigTint: [0.72, 0.66, 0.82] },
+};
+export const stage = (bg: string, o: { sun?: string; k?: number; sky?: string; ground?: string; amb?: number } = {}) => {
+  setRamp(HARD);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(bg);
+  const root = new THREE.Group(); scene.add(root);
+  const from: [number, number, number] = [-2.6, 4.4, 3.6];
+  sunRig(root, { from, color: o.sun ?? "#fff1d4", k: o.k ?? 0.66, sky: o.sky ?? "#c4d2ff", ground: o.ground ?? "#d0a890", amb: o.amb ?? 0.62, at: [0, 1, -0.8], span: 7 });
+  const sun = root.children.find((x) => (x as THREE.DirectionalLight).isDirectionalLight) as THREE.DirectionalLight;
+  const hemi = root.children.find((x) => (x as THREE.HemisphereLight).isHemisphereLight) as THREE.HemisphereLight;
+  const d = new THREE.Vector3(...from).normalize();
+  const set: Set3 = {
+    scene, look: LOOK, actors: new Map(), apply: () => {},
+    lit: { from: -1, key: "#ffffff", shade: "#c9c3ea", rim: "rgba(255,190,92,0.95)" },
+    shadow: { light: [d.x * 60, d.y * 60, d.z * 60], planes: [{ axis: "y", at: 0.004, k: 0.45, soft: 2, col: "#2e2070" }] },
+    room: [-5.6, 5.6, 0.1, 5.4, -2.4, 12],
+  };
+  return { set, scene, root, sun, hemi };
+};
+export const rbox = (p: THREE.Object3D, m: THREE.Material, w: number, h: number, d: number, x: number, y: number, z: number, r = 0.04) =>
+  mesh(p, new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.02, h / 2.02, d / 2.02)), m, x, y, z);
+export const halo = (p: THREE.Object3D, x: number, y: number, z: number, s: number, rgb: string, a: number) => {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: softSprite(rgb, a), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }));
+  sp.position.set(x, y, z); sp.scale.set(s, s, 1); sp.renderOrder = 5; sp.layers.set(NOINK); p.add(sp); return sp;
+};
+export { noink };

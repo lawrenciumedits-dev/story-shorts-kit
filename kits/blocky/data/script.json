@@ -1,0 +1,9 @@
+[
+ { "id": "S01", "text": "In this town, everyone must carry a chair.", "who": [] },
+ { "id": "S02", "text": "If you forget yours, you stand all day.", "who": [] },
+ { "id": "S03", "text": "The baker has been standing since Tuesday.", "who": [] },
+ { "id": "S04", "text": "Today, I forgot mine.", "who": [] },
+ { "id": "S05", "text": "The mayor ran at me. \"Where is your chair?\"", "who": ["mayor"] },
+ { "id": "S06", "text": "So I sat on the mayor.", "who": [] },
+ { "id": "S07", "text": "Now I am the mayor.", "who": [] }
+]

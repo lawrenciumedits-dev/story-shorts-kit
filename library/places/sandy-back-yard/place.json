@@ -1,0 +1,35 @@
+{
+ "id": "sandy-back-yard",
+ "kit": "cartoon",
+ "group": "outdoors",
+ "what": "Sandy back yard with a bamboo fence, wooden shed, bush and tree stump",
+ "entry": "film/sets/yard.ts",
+ "symbol": "yardSet",
+ "makers": {
+  "sandyBackYard": "yardSet"
+ },
+ "world": {
+  "sandyBackYard": "sandyBackYard?: SandyBackYardYardState"
+ },
+ "types": [
+  "type SandyBackYardYardState = { door?: number };"
+ ],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.168,
+    1.159,
+    4.47
+   ],
+   "look": [
+    0.88,
+    0.98,
+    -0.6
+   ],
+   "roll": -3,
+   "fov": 55
+  },
+  "world": {}
+ }
+}

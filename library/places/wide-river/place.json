@@ -1,0 +1,41 @@
+{
+ "id": "wide-river",
+ "kit": "cartoon",
+ "group": "outdoors",
+ "what": "Wide calm river with rowing boats, far bank and bare trees",
+ "entry": "film/sets/river.ts",
+ "symbol": "riverSet",
+ "makers": {
+  "wideRiver": "riverSet"
+ },
+ "world": {
+  "wideRiver": "wideRiver?: WideRiverRiverState"
+ },
+ "types": [
+  "type WideRiverRiverState = { boats?: WideRiverBoatState[]; fog?: number; guard?: number };",
+  "type WideRiverBoatState = { x: number; z: number; yaw?: number; bob?: number; push?: number };"
+ ],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.538,
+    1.931,
+    -9.728
+   ],
+   "look": [
+    0.05,
+    2.133,
+    -18.433
+   ],
+   "roll": 1.681,
+   "fov": 55
+  },
+  "world": {
+   "wideRiver": {
+    "fog": 0.45,
+    "guard": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,34 @@
+import * as THREE from "three";
+import { RealScene } from "../../../../../real/pipeline";
+import { buildCabin } from "../../real/belowCabin";
+import { World } from "../../../../types";
+import { Set3, groundShadows } from "./common";
+export const belowSet = (gl: THREE.WebGLRenderer): Set3 => {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#140e16");
+  const c = buildCabin(); scene.add(c.root);
+  const hemi = new THREE.HemisphereLight("#8d86b8", "#86563c", 0.8);
+  const fill = new THREE.DirectionalLight("#9fb0ea", 0.5); fill.position.set(-1.5, 2.0, 4);
+  const moon = new THREE.SpotLight("#9dbcff", 0, 7, 0.62, 0.7, 1); moon.position.set(1.25, 3.1, -1.0); moon.target.position.set(-0.35, 0.7, -0.5);
+  const moonWall = new THREE.PointLight("#8fb0ff", 0, 6, 1.4); moonWall.position.set(1.0, 2.2, -0.9);
+  scene.add(hemi, fill, moon, moon.target, moonWall);
+  const shadows = groundShadows(true, 0.12, -0.2);
+  const real: RealScene = { scene, water: null, waterY: 0, mirrorUniforms: null, hidden: [], sunDir: new THREE.Vector3(0, 0.5, -1), exposure: 1, shadows, hazeAmt: 0 };
+  const apply = (w: World, T: number) => {
+    const l = w.lantern ?? 1, h = w.hatch ?? 0, flick = 1 + 0.05 * Math.sin(T * 9.3) + 0.035 * Math.sin(T * 23.7);
+    c.lamp.rotation.z = 0.055 * Math.sin(T * 1.15); c.lamp.rotation.x = 0.03 * Math.sin(T * 0.83 + 1);
+    c.light.intensity = (0.25 + 5.6 * l) * flick;
+    (c.flame.material as THREE.MeshBasicMaterial).color.setRGB(1, 0.6, 0.22).multiplyScalar((0.35 + 4 * l) * flick);
+    c.halo.material.opacity = Math.min(1, (0.1 + 0.8 * l) * flick);
+    hemi.intensity = 0.36 + 0.64 * l; hemi.color.set("#6677c0").lerp(new THREE.Color("#a58fae"), l);
+    fill.intensity = 0.14 + 0.4 * l;
+    moon.intensity = 4.5 * h; moonWall.intensity = 1.0 * h;
+    c.shaftM.uniforms.k.value = 0.11 * h; c.stripM.uniforms.k.value = 0.045 * h;
+    c.skyM.color.setScalar(0.55 + 0.55 * h);
+    real.exposure = (0.95 + 0.15 * l) * (w.exposure ?? 1);
+    gl.shadowMap.needsUpdate = true;
+    scene.updateMatrixWorld();
+  };
+  apply({}, 0);
+  return { real, apply, actors: new Map(), shade: (list) => shadows.draw(list) };
+};

@@ -1,0 +1,40 @@
+{
+ "id": "small-town-street",
+ "kit": "cartoon",
+ "group": "streets",
+ "what": "Neat little town street with a white house and shops",
+ "entry": "film/sets/town.ts",
+ "symbol": "townSet",
+ "makers": {
+  "smallTownStreet": "() => townSet(\"day\")",
+  "smallTownStreetNight": "() => townSet(\"night\")"
+ },
+ "world": {
+  "smallTownStreet": "smallTownStreet?: SmallTownStreetTownState"
+ },
+ "types": [
+  "type SmallTownStreetTownState = { door?: number };"
+ ],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.416,
+    1.617,
+    3.56
+   ],
+   "look": [
+    0,
+    1.45,
+    -1.2
+   ],
+   "roll": 1,
+   "fov": 55
+  },
+  "world": {
+   "smallTownStreet": {
+    "door": 1
+   }
+  }
+ }
+}

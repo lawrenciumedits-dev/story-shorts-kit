@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Shorts Studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="titlebox">
+      <p class="small">Story Shorts Studio</p>
+      <h1 id="title">Loading</h1>
+    </div>
+    <button type="button" id="theme">Dark</button>
+  </div>
+  <label id="pickbox" hidden>Video <select id="pick"></select></label>
+  <nav id="tabs" aria-label="Sections"></nav>
+</header>
+<p id="offline" class="warn" role="alert" hidden>The studio has stopped or cannot be reached. Start it again with: node studio/server.mjs --open</p>
+<main id="main"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="zoom" aria-label="Start frame">
+  <div class="row"><button type="button" id="zprev">Previous</button><strong id="zname"></strong><button type="button" id="znext">Next</button><button type="button" id="zclose">Close</button></div>
+  <img id="zimg" alt="">
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>

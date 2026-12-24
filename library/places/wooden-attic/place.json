@@ -1,0 +1,41 @@
+{
+ "id": "wooden-attic",
+ "kit": "cartoon",
+ "group": "homes",
+ "what": "Cosy wooden attic with a travel trunk, round window and armchair",
+ "entry": "film/sets/attic.ts",
+ "symbol": "atticSet",
+ "makers": {
+  "woodenAttic": "atticSet"
+ },
+ "world": {
+  "woodenAttic": "woodenAttic?: WoodenAtticAtticState"
+ },
+ "types": [
+  "type WoodenAtticAtticState = { lid?: number; dust?: number; year?: number };"
+ ],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.389,
+    1.828,
+    4.837
+   ],
+   "look": [
+    0.066,
+    1.074,
+    -0.116
+   ],
+   "roll": 0.212,
+   "fov": 55
+  },
+  "world": {
+   "woodenAttic": {
+    "lid": 0,
+    "dust": 0,
+    "year": 0
+   }
+  }
+ }
+}

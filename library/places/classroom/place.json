@@ -1,0 +1,37 @@
+{
+ "id": "classroom",
+ "kit": "cinematic",
+ "group": "rooms",
+ "what": "Bright classroom with blackboard, desks, bunting and a glass door",
+ "entry": "film/sets/school.ts",
+ "symbol": "schoolSet",
+ "makers": {
+  "classroom": "schoolSet"
+ },
+ "world": {
+  "door": "door?: number",
+  "coat": "coat?: \"door\" | \"stand\"",
+  "exposure": "exposure?: number"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.168,
+    1.541,
+    4.003
+   ],
+   "look": [
+    0.313,
+    1.065,
+    -1.6
+   ],
+   "roll": 0.308,
+   "fov": 55.298
+  },
+  "world": {
+   "door": 0
+  }
+ }
+}

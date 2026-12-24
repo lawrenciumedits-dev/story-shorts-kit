@@ -1,0 +1,37 @@
+{
+ "id": "bakery",
+ "kit": "cartoon",
+ "group": "shops",
+ "what": "Cosy bakery with a counter, bread shelves and a swinging sign",
+ "entry": "film/sets/bakery.ts",
+ "symbol": "bakerySet",
+ "makers": {
+  "bakery": "bakerySet"
+ },
+ "world": {
+  "bakery": "bakery?: { sign: number }"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.1,
+    1.108,
+    2.217
+   ],
+   "look": [
+    0.1,
+    0.95,
+    -0.8
+   ],
+   "roll": 0,
+   "fov": 72
+  },
+  "world": {
+   "bakery": {
+    "sign": 0
+   }
+  }
+ }
+}

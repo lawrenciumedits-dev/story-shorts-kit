@@ -1,0 +1,45 @@
+import * as THREE from "three";
+import { skyMesh } from "../../../../../real/scene";
+import { World } from "../../../../types";
+import { Set3 } from "./common";
+import { materials } from "./barn-kit";
+import { shell } from "./barn-shell";
+import { target } from "./barn-target";
+import { clutter, lantern, posters } from "./barn-props";
+import { MOON, barnShadows, moonbeams } from "./barn-light";
+export const barnSet = (gl: THREE.WebGLRenderer): Set3 => {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#05070f");
+  const env = new THREE.Scene(), sky = skyMesh(MOON);
+  const u = (sky.material as THREE.ShaderMaterial).uniforms; u.uNight.value = 1; u.uTint.value.set(0.16, 0.24, 0.5);
+  env.add(sky);
+  scene.environment = new THREE.PMREMGenerator(gl).fromScene(env, 0, 0.1, 200).texture;
+  scene.environmentIntensity = 0.3;
+  const M = materials();
+  shell(scene, M);
+  const marks = target(scene, M), lamp = lantern(scene, M), pinned = posters(scene, M), candle = clutter(scene, M), beams = moonbeams(scene);
+  const moon = new THREE.DirectionalLight("#6f9bff", 4.2);
+  const focus = new THREE.Vector3(0, 1.5, -0.8);
+  moon.position.copy(focus).addScaledVector(MOON, 14); moon.target.position.copy(focus);
+  moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); moon.shadow.bias = -0.0003; moon.shadow.normalBias = 0.01;
+  const view = new THREE.Matrix4().lookAt(moon.position, focus, new THREE.Vector3(0, 1, 0)).setPosition(moon.position).invert(), box = new THREE.Box3();
+  for (const x of [-3, 3.2]) for (const y of [0, 6.2]) for (const z of [-3.5, 3]) box.expandByPoint(new THREE.Vector3(x, y, z).applyMatrix4(view));
+  const c = moon.shadow.camera; c.left = box.min.x; c.right = box.max.x; c.bottom = box.min.y; c.top = box.max.y; c.near = 0.5; c.far = -box.min.z + 2; c.updateProjectionMatrix();
+  const hemi = new THREE.HemisphereLight("#4a6cc0", "#3a2414", 0.55);
+  const fills = ([[-1.0, 2.35, -2.3, "#ffb070", 0.9], [0.5, 2.0, -1.2, "#ffc080", 1.3], [1.2, 2.2, 3.4, "#ff9c50", 3.0], [-0.8, 2.6, 6.5, "#ff9450", 9], [-2.0, 3.6, -1.6, "#5a82e0", 1.6]] as const)
+    .map(([x, y, z, col, k]) => { const l = new THREE.PointLight(col, k, 7, 2); l.position.set(x, y, z); scene.add(l); return { l, k }; });
+  scene.add(moon, moon.target, hemi);
+  const shadows = barnShadows(-0.55, 0.65);
+  const real: Set3["real"] = { scene, water: null, waterY: 0, mirrorUniforms: null, hidden: [], shadows, sunDir: MOON, exposure: 1.1, hazeAmt: 0.08 };
+  const apply = (w: World, T: number) => {
+    const k = w.dim ? 0.45 : 1;
+    real.exposure = 1.1 * (w.exposure ?? 1);
+    moon.intensity = 4.2 * (w.dim ? 0.8 : 1); hemi.intensity = 0.55 * (w.dim ? 0.6 : 1);
+    fills.forEach((f) => (f.l.intensity = f.k * k));
+    lamp(T, w.lamp ?? 0, k); candle(T, k); beams(T);
+    marks(w.holes ?? 1, !!w.bull, T);
+    pinned(w.posters?.y40 ?? 0, w.posters?.y44 ?? 0);
+    gl.shadowMap.needsUpdate = true;
+  };
+  return { real, apply, actors: new Map(), shade: shadows.draw };
+};

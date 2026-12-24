@@ -1,0 +1,40 @@
+{
+ "id": "white-house",
+ "kit": "cinematic",
+ "group": "homes",
+ "what": "White house with green shutters and a garden path",
+ "entry": "film/sets/house.ts",
+ "symbol": "houseSet",
+ "makers": {
+  "whiteHouse": "houseSet"
+ },
+ "world": {
+  "spot": "spot?: \"front\" | \"cabin\" | \"lock\"",
+  "door": "door?: number",
+  "key": "key?: number",
+  "candle": "candle?: number",
+  "exposure": "exposure?: number",
+  "hatHook": "hatHook?: boolean"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.918,
+    1.413,
+    4.737
+   ],
+   "look": [
+    -0.106,
+    1.832,
+    -0.156
+   ],
+   "roll": -0.002,
+   "fov": 54.091
+  },
+  "world": {
+   "spot": "front"
+  }
+ }
+}

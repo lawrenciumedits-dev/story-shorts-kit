@@ -1,0 +1,15 @@
+node_modules
+.venv/
+engine/voices/
+projects/*
+!projects/.gitkeep
+ideas/
+me.json
+out/
+tmp/
+*.mp4
+*.wav
+.render-lock/
+__pycache__/
+*.pyc
+.DS_Store

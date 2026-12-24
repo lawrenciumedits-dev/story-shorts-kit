@@ -1,0 +1,6 @@
+{
+ "land": { "shot": "S01", "off": 1.25 },
+ "arrow_sam": { "shot": "S02", "word": "sam" },
+ "arrow_ana": { "shot": "S02", "word": "ana" },
+ "idea": { "shot": "S03", "word": "idea" }
+}

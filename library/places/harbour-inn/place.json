@@ -1,0 +1,34 @@
+{
+ "id": "harbour-inn",
+ "kit": "cinematic",
+ "group": "water",
+ "what": "Brick inn with one warm window, seen across moonlit water (wide shot)",
+ "entry": "film/sets/inn.ts",
+ "symbol": "innSet",
+ "makers": {
+  "harbourInn": "innSet"
+ },
+ "world": {
+  "lantern": "lantern?: number",
+  "exposure": "exposure?: number"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.231,
+    2.38,
+    7.314
+   ],
+   "look": [
+    0.015,
+    2.226,
+    -0.752
+   ],
+   "roll": 0,
+   "fov": 55
+  },
+  "world": {}
+ }
+}

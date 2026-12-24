@@ -1,0 +1,45 @@
+{
+ "id": "old-town-door",
+ "kit": "cinematic",
+ "group": "streets",
+ "what": "Old stone town street with the blue front door of an upstairs flat",
+ "entry": "film/sets/door.ts",
+ "symbol": "doorSet",
+ "makers": {
+  "oldTownDoor": "doorSet"
+ },
+ "world": {
+  "night": "night?: number",
+  "flat": "flat?: number",
+  "lock": "lock?: boolean",
+  "rattle": "rattle?: number",
+  "sign": "sign?: number",
+  "post": "post?: boolean",
+  "towers": "towers?: { x: number; z: number; h: number; grow?: number }[]",
+  "sky": "sky?: V3",
+  "skyFill": "skyFill?: number",
+  "exposure": "exposure?: number"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.876,
+    2.333,
+    2.354
+   ],
+   "look": [
+    0.697,
+    1.997,
+    -0.474
+   ],
+   "roll": 1.16,
+   "fov": 55
+  },
+  "world": {
+   "flat": 0.55,
+   "sign": 0.031
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "winter-garden",
+ "kit": "cartoon",
+ "group": "outdoors",
+ "what": "Cosy back garden with a bare tree, brick house and lit window",
+ "entry": "film/sets/garden.ts",
+ "symbol": "gardenSet",
+ "makers": {
+  "winterGarden": "gardenSet"
+ },
+ "world": {
+  "winterGarden": "winterGarden?: { family: number; night?: number }"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.155,
+    1.542,
+    4.928
+   ],
+   "look": [
+    -0.18,
+    1.236,
+    -0.272
+   ],
+   "roll": 0.638,
+   "fov": 55
+  },
+  "world": {
+   "winterGarden": {
+    "family": 0.616,
+    "night": 0.668
+   }
+  }
+ }
+}

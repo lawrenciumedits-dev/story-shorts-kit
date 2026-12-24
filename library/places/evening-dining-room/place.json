@@ -1,0 +1,50 @@
+{
+ "id": "evening-dining-room",
+ "kit": "cinematic",
+ "group": "homes",
+ "what": "Warm dining room with a table, night window and party decorations",
+ "entry": "film/sets/kitchen.ts",
+ "symbol": "kitchenSet",
+ "makers": {
+  "eveningDiningRoom": "kitchenSet"
+ },
+ "world": {
+  "num": "num?: string",
+  "numPop": "numPop?: number",
+  "flames": "flames?: { blow: number; lens?: number; smoke?: number }",
+  "cake": "cake?: boolean",
+  "things": "things?: boolean",
+  "tv": "tv?: [number, number, number, number][]",
+  "tvRec": "tvRec?: number",
+  "lights": "lights?: boolean",
+  "phone": "phone?: boolean",
+  "ring": "ring?: number",
+  "handset": "handset?: boolean",
+  "phoneAt": "phoneAt?: V3",
+  "chair": "chair?: number",
+  "xmas": "xmas?: boolean",
+  "dim": "dim?: number",
+  "sky": "sky?: V3",
+  "skyFill": "skyFill?: number",
+  "exposure": "exposure?: number"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.219,
+    1.55,
+    2.681
+   ],
+   "look": [
+    -0.08,
+    1.55,
+    -0.35
+   ],
+   "roll": -3,
+   "fov": 55
+  },
+  "world": {}
+ }
+}

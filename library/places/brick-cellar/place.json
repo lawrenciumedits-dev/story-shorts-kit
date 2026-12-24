@@ -1,0 +1,38 @@
+{
+ "id": "brick-cellar",
+ "kit": "cartoon",
+ "group": "inside",
+ "what": "Vaulted brick cellar with a hanging lamp",
+ "entry": "film/sets/cellar.ts",
+ "symbol": "cellarSet",
+ "makers": {
+  "brickCellar": "cellarSet"
+ },
+ "world": {
+  "brickCellar": "brickCellar?: { door: number; shake: number }"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0,
+    1.7,
+    4.6
+   ],
+   "look": [
+    0,
+    1.2,
+    0
+   ],
+   "roll": 0,
+   "fov": 48
+  },
+  "world": {
+   "brickCellar": {
+    "door": 0,
+    "shake": 0
+   }
+  }
+ }
+}

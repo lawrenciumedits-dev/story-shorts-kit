@@ -1,0 +1,40 @@
+{
+ "id": "tiled-kitchen",
+ "kit": "cartoon",
+ "group": "homes",
+ "what": "Sunny family kitchen with a round table, tiles, window and cupboards",
+ "entry": "film/sets/kitchen.ts",
+ "symbol": "kitchenSet",
+ "makers": {
+  "tiledKitchen": "kitchenSet"
+ },
+ "world": {
+  "tiledKitchen": "tiledKitchen?: TiledKitchenKitchenState"
+ },
+ "types": [
+  "type TiledKitchenKitchenState = { plates?: number; coins?: number };"
+ ],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.38,
+    1.481,
+    5.338
+   ],
+   "look": [
+    0,
+    1.1,
+    -0.1
+   ],
+   "roll": -2,
+   "fov": 55
+  },
+  "world": {
+   "tiledKitchen": {
+    "plates": 0,
+    "coins": 0
+   }
+  }
+ }
+}

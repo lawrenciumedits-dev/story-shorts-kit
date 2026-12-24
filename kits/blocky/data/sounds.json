@@ -1,0 +1,15 @@
+{
+  "music": "sunny",
+  "air": "birds",
+  "effects": [
+    { "shot": "S01", "at": 0, "sound": "whoosh" },
+    { "shot": "S02", "word": "stand", "sound": "thud", "level": -10 },
+    { "shot": "S03", "word": "Tuesday", "sound": "sad" },
+    { "shot": "S04", "word": "forgot", "sound": "gasp" },
+    { "shot": "S05", "at": 0, "sound": "run", "for": 1.1 },
+    { "shot": "S05", "word": "where", "sound": "boing", "level": -12 },
+    { "shot": "S06", "word": "sat", "sound": "thud" },
+    { "shot": "S07", "at": 0, "sound": "tada" },
+    { "shot": "S07", "word": "mayor", "sound": "cheer", "level": -12 }
+  ]
+}

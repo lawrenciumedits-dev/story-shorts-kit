@@ -1,0 +1,33 @@
+{
+ "id": "village-home",
+ "kit": "cartoon",
+ "group": "homes",
+ "what": "Small neat village home with a cot, shelves with pots and a patterned floor",
+ "entry": "film/sets/home.ts",
+ "symbol": "homeSet",
+ "makers": {
+  "villageHome": "homeSet"
+ },
+ "world": {
+  "villageHome": "villageHome?: object"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.309,
+    0.923,
+    3.311
+   ],
+   "look": [
+    -0.05,
+    0.4,
+    -0.4
+   ],
+   "roll": 0,
+   "fov": 55
+  },
+  "world": {}
+ }
+}

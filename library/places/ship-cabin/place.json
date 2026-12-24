@@ -1,0 +1,38 @@
+{
+ "id": "ship-cabin",
+ "kit": "cinematic",
+ "group": "water",
+ "what": "Low wooden ship cabin with barrels, ladder, ropes and a hanging lamp",
+ "entry": "film/sets/below.ts",
+ "symbol": "belowSet",
+ "makers": {
+  "shipCabin": "belowSet"
+ },
+ "world": {
+  "hatch": "hatch?: number",
+  "lantern": "lantern?: number",
+  "exposure": "exposure?: number"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.554,
+    1.563,
+    3.409
+   ],
+   "look": [
+    0,
+    1.304,
+    0
+   ],
+   "roll": -1.146,
+   "fov": 55
+  },
+  "world": {
+   "lantern": 1,
+   "hatch": 0.35
+  }
+ }
+}

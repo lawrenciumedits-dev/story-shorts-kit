@@ -1,0 +1,42 @@
+{
+ "id": "night-barn",
+ "kit": "cinematic",
+ "group": "outdoors",
+ "what": "Old wooden barn with a lantern, hay, moon beams and a target",
+ "entry": "film/sets/barn.ts",
+ "symbol": "barnSet",
+ "makers": {
+  "nightBarn": "barnSet"
+ },
+ "world": {
+  "holes": "holes?: number",
+  "bull": "bull?: boolean",
+  "lamp": "lamp?: number",
+  "posters": "posters?: { y40: number; y44: number }",
+  "exposure": "exposure?: number",
+  "dim": "dim?: number"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.487,
+    1.12,
+    4.428
+   ],
+   "look": [
+    0.185,
+    1.403,
+    -0.7
+   ],
+   "roll": -1.18,
+   "fov": 55
+  },
+  "world": {
+   "holes": 0.367,
+   "bull": false,
+   "lamp": -0.029
+  }
+ }
+}

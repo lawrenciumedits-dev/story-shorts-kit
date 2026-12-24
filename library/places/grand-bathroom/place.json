@@ -1,0 +1,39 @@
+{
+ "id": "grand-bathroom",
+ "kit": "cartoon",
+ "group": "inside",
+ "what": "Far too grand bathroom with a throne-like toilet, mirrors and tiles",
+ "entry": "film/sets/bath.ts",
+ "symbol": "bathSet",
+ "makers": {
+  "grandBathroom": "bathSet"
+ },
+ "world": {
+  "grandBathroom": "grandBathroom?: GrandBathroomBathState"
+ },
+ "types": [
+  "type GrandBathroomBathState = { lid?: number };"
+ ],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.44,
+    1.092,
+    3.652
+   ],
+   "look": [
+    0.12,
+    0.9,
+    0
+   ],
+   "roll": 1,
+   "fov": 55
+  },
+  "world": {
+   "grandBathroom": {
+    "lid": 1
+   }
+  }
+ }
+}

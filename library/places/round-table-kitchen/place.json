@@ -1,0 +1,39 @@
+{
+ "id": "round-table-kitchen",
+ "kit": "cartoon",
+ "group": "homes",
+ "what": "Sunny family kitchen with a round table, window, clock and fridge",
+ "entry": "film/sets/kitchen.ts",
+ "symbol": "kitchenSet",
+ "makers": {
+  "roundTableKitchen": "kitchenSet"
+ },
+ "world": {
+  "roundTableKitchen": "roundTableKitchen?: RoundTableKitchenKitchenState"
+ },
+ "types": [
+  "type RoundTableKitchenKitchenState = { chip?: [number, number, number] | null; crunch?: number };"
+ ],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.255,
+    1.472,
+    4.527
+   ],
+   "look": [
+    -0.01,
+    0.99,
+    -0.2
+   ],
+   "roll": 1.392,
+   "fov": 55
+  },
+  "world": {
+   "roundTableKitchen": {
+    "crunch": 0
+   }
+  }
+ }
+}

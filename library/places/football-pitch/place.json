@@ -1,0 +1,44 @@
+{
+ "id": "football-pitch",
+ "kit": "cartoon",
+ "group": "sport",
+ "what": "Football pitch with goal, stands, scoreboard and rolling fog",
+ "entry": "film/sets/pitch.ts",
+ "symbol": "pitchSet",
+ "makers": {
+  "footballPitch": "pitchSet"
+ },
+ "world": {
+  "fog": "fog?: number",
+  "fogAt": "fogAt?: [number, number]",
+  "net": "net?: boolean",
+  "bank": "bank?: number",
+  "crowd": "crowd?: number",
+  "score": "score?: [number, number]",
+  "ball": "ball?: { at: V3; spin?: number; s?: number }",
+  "steps": "steps?: number",
+  "left": "left?: boolean"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    8.5,
+    2.0,
+    6.5
+   ],
+   "look": [
+    0,
+    1.2,
+    0
+   ],
+   "roll": 0,
+   "fov": 48
+  },
+  "world": {
+   "fog": 0.05,
+   "net": false
+  }
+ }
+}

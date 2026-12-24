@@ -1,0 +1,6 @@
+{
+ "_": "One list of moments for the sound (scripts/sound.py) and the acting. time = start (or end, edge b) of the nth match (n from 0) of the word in that shot + off seconds; no word = shot start + off. A cue with fx must be used by sound.py.",
+ "zoom": { "shot": "S01", "off": 0, "fx": "big whoosh in" },
+ "name": { "shot": "S02", "word": "mia", "off": -0.1, "fx": "label pop" },
+ "steps": { "shot": "S03", "word": "walked", "fx": "soft footsteps" }
+}

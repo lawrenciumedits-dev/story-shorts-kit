@@ -1,0 +1,38 @@
+{
+ "id": "dressing-room",
+ "kit": "cartoon",
+ "group": "sport",
+ "what": "Old dressing room with paper chains, tactics board, coats and bath",
+ "entry": "film/sets/room.ts",
+ "symbol": "roomSet",
+ "makers": {
+  "dressingRoom": "roomSet"
+ },
+ "world": {
+  "dressingRoom": "dressingRoom?: { door: number; steam: number }"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -0.338,
+    1.344,
+    3.936
+   ],
+   "look": [
+    -0.07,
+    1.09,
+    -0.9
+   ],
+   "roll": 0.745,
+   "fov": 55
+  },
+  "world": {
+   "dressingRoom": {
+    "door": 0,
+    "steam": 0.4
+   }
+  }
+ }
+}

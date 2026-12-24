@@ -1,0 +1,35 @@
+{
+ "id": "clean-sewer",
+ "kit": "cartoon",
+ "group": "inside",
+ "what": "Clean brick sewer with a water channel, pipe mouths and lanterns",
+ "entry": "film/sets/sewer.ts",
+ "symbol": "sewerSet",
+ "makers": {
+  "cleanSewer": "sewerSet"
+ },
+ "world": {
+  "cleanSewer": "cleanSewer?: CleanSewerSewerState"
+ },
+ "types": [
+  "type CleanSewerSewerState = { sacks?: number };"
+ ],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0,
+    1.417,
+    4.562
+   ],
+   "look": [
+    0,
+    1,
+    -1.4
+   ],
+   "roll": 0,
+   "fov": 55
+  },
+  "world": {}
+ }
+}

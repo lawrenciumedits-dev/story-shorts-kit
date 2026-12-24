@@ -1,0 +1,40 @@
+{
+ "id": "corner-cafe",
+ "kit": "cartoon",
+ "group": "shops",
+ "what": "Warm corner cafe with a chequered floor and a window on the square",
+ "entry": "film/sets/cafe.ts",
+ "symbol": "cafeSet",
+ "makers": {
+  "cornerCafe": "cafeSet"
+ },
+ "world": {
+  "cornerCafe": "cornerCafe?: CornerCafeCafeState"
+ },
+ "types": [
+  "type CornerCafeCafeState = { balloon?: number; steam?: number };",
+  "type CornerCafeTankState = { x: number; y?: number; z: number; yaw?: number; pitch?: number; roll?: number; air?: number; droop?: number; wob?: number; rubber?: number; poke?: number; rust?: number; };"
+ ],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.234,
+    1.535,
+    5.659
+   ],
+   "look": [
+    0,
+    1.451,
+    0.502
+   ],
+   "roll": -1.937,
+   "fov": 55
+  },
+  "world": {
+   "cornerCafe": {
+    "steam": 1
+   }
+  }
+ }
+}

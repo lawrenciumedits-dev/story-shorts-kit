@@ -1,0 +1,33 @@
+{
+ "id": "village-square",
+ "kit": "cartoon",
+ "group": "streets",
+ "what": "Sunny village square with a market stall, tree and painted houses under a cliff",
+ "entry": "film/sets/village.ts",
+ "symbol": "villageSet",
+ "makers": {
+  "villageSquare": "villageSet"
+ },
+ "world": {
+  "villageSquare": "villageSquare?: object"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    0.302,
+    1.257,
+    6.438
+   ],
+   "look": [
+    -0.02,
+    1.15,
+    0.3
+   ],
+   "roll": -3,
+   "fov": 55
+  },
+  "world": {}
+ }
+}

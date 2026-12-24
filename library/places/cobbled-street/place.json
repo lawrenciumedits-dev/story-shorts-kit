@@ -1,0 +1,37 @@
+{
+ "id": "cobbled-street",
+ "kit": "cinematic",
+ "group": "streets",
+ "what": "Sunny cobbled street with a church tower, stone houses and a notice board",
+ "entry": "film/sets/street.ts",
+ "symbol": "streetSet",
+ "makers": {
+  "cobbledStreet": "streetSet"
+ },
+ "world": {
+  "sky": "sky?: V3",
+  "skyFill": "skyFill?: number",
+  "exposure": "exposure?: number",
+  "night": "night?: number",
+  "dim": "dim?: number"
+ },
+ "types": [],
+ "typeImports": [],
+ "example": {
+  "cam": {
+   "pos": [
+    -1.351,
+    1.354,
+    1.939
+   ],
+   "look": [
+    -1.454,
+    1.519,
+    0
+   ],
+   "roll": 0.776,
+   "fov": 55
+  },
+  "world": {}
+ }
+}
