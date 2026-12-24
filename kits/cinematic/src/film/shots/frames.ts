@@ -1,5 +1,5 @@
 // Every scene as still frames to choose from. A = first idea, B (and C) = other ideas. This is a SAMPLE: replace all of it.
-import { ActorState, film, talk, cue } from "../act";
+import { ActorState, film, talk, cue, secOf } from "../act";
 import { man, woman, POINT, STAND, TALK, HAPPY, walk } from "../people";
 import { CamKey } from "../cam";
 import { Alt, Callout, Prop, SetName, Shot, State, World } from "../types";
@@ -10,7 +10,7 @@ const sc = (id: string, A: Fr, B?: Fr, C?: Fr): Shot => { const a = alt(id, A); 
 
 export const FRAMES: Shot[] = [
   // massive opening zoom: from very wide to a close face in 0.7 s
-  sc("S01", { set: "sample", k: [{ t: 0, T: [-0.35, 1.1, 0], w: 8.5, el: 9 }, { t: 0.75, T: [-0.35, 1.34, 0], w: 1.3, el: 1 }, { t: 1.6, T: [-0.35, 1.38, 0], w: 1.02, az: 12 }],
+  sc("S01", { set: "sample", k: [{ t: 0, T: [-0.35, 1.1, 0], w: 8.5, el: 9 }, { t: 0.75, T: [-0.35, 1.34, 0], w: 1.3, el: 1 }, { t: Math.max(1.6, secOf("S01")), T: [-0.35, 1.38, 0], w: 0.95, az: 18 }],
     a: (T, t) => [man(T, { x: -0.35, p: { ...STAND, turn: 0.8, mouth: "o", brow: 0.6, talk: talk("S01", "man", t) } })] }),
   // two-shot with a name arrow
   sc("S02", { set: "sample", k: { T: [0, 1.2, 0], w: 2.05, el: 2 },
